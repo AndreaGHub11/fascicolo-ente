@@ -272,7 +272,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
     <div class="brand-text">PA CLOUD PRO</div>
     <div class="brand-sub">Studio Grismondi srl</div>
   </div>
-  <div class="nav-tab-active">🏛️ Fascicolo Ente<span class="beta-pill">BETA</span><span style="background:rgba(255,255,255,0.15);color:rgba(255,255,255,0.85);font-size:9px;font-weight:800;padding:2px 7px;border-radius:10px;margin-left:5px;letter-spacing:0.5px;">v2.17</span></div>
+  <div class="nav-tab-active">🏛️ Fascicolo Ente<span class="beta-pill">BETA</span><span style="background:rgba(255,255,255,0.15);color:rgba(255,255,255,0.85);font-size:9px;font-weight:800;padding:2px 7px;border-radius:10px;margin-left:5px;letter-spacing:0.5px;">v2.18</span></div>
   <div class="nav-right">
     <div class="nav-user" id="navUser"></div>
     <button class="nav-btn" id="btnReport">📄 Report Ente</button>
@@ -311,7 +311,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
   <div id="attiArea"></div>
 </div>
 
-<footer class="app-footer">© 2026 Studio Grismondi srl — PA CLOUD PRO — Fascicolo Ente v2.17 (BETA — solo Amministratori)</footer>
+<footer class="app-footer">© 2026 Studio Grismondi srl — PA CLOUD PRO — Fascicolo Ente v2.18 (BETA — solo Amministratori)</footer>
 </div>
 
 <!-- MODAL REPORT ENTE -->
@@ -1562,7 +1562,7 @@ function openEdit(id){
   buildEsercizioSelect(a.anno);
   document.getElementById('f-oggetto').value = a.oggetto;
   autosizeOggetto();
-  setOrgano(a.organo === 'GC' ? 'GC' : 'CC');
+  setOrgano(['CC','GC','DET'].includes(a.organo) ? a.organo : 'CC');
   document.getElementById('f-ratifica').checked = !!a.richiedeRat;
   document.getElementById('f-comunica').checked = !!a.richiedeCom;
   document.getElementById('f-schema').checked = !!(a.schemaN || a.schemaData);
